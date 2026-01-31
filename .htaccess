@@ -1,0 +1,13 @@
+RewriteEngine On
+
+# Redirect /index to root
+RewriteCond %{THE_REQUEST} ^GET.*index\.php [NC]
+RewriteRule ^(.*)index\.php$ /$1 [R=301,L]
+
+# Also handle /index (without .php)
+RewriteRule ^index$ / [R=301,L]
+
+# Remove .php extension (your existing code)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^([^\.]+)$ $1.php [NC,L]
